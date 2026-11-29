@@ -71,7 +71,10 @@ class OverlayDownloadSessionNotifier extends Notifier<OverlayDownloadRequest?> {
     state = request;
   }
 
-  void clear() {
+  void clear({String? requestId}) {
+    if (requestId != null && state != null && state!.requestId != requestId) {
+      return;
+    }
     state = null;
   }
 }
@@ -146,7 +149,11 @@ class OverlayDownloadBridge {
             }
             return null;
           case 'cancelOverlayDownloadSheet':
-            _container?.read(overlayDownloadSessionProvider.notifier).clear();
+            final raw = call.arguments as Map<dynamic, dynamic>?;
+            final requestId = raw?['requestId']?.toString();
+            _container
+                ?.read(overlayDownloadSessionProvider.notifier)
+                .clear(requestId: requestId);
             return null;
           case 'onVerificationGrantReceived':
             final raw = call.arguments as Map<dynamic, dynamic>?;
@@ -180,11 +187,16 @@ class OverlayDownloadBridge {
     }
   }
 
-  static Future<void> closeNativeOverlay() async {
+  static Future<void> closeNativeOverlay({String? requestId}) async {
     await stopVerificationWebView();
-    _container?.read(overlayDownloadSessionProvider.notifier).clear();
+    _container
+        ?.read(overlayDownloadSessionProvider.notifier)
+        .clear(requestId: requestId);
     try {
-      await _channel.invokeMethod<void>('closeOverlayDownloadSheet');
+      await _channel.invokeMethod<void>(
+        'closeOverlayDownloadSheet',
+        requestId != null ? {'requestId': requestId} : null,
+      );
     } catch (e) {
       _log.w('Failed closing native overlay download sheet: $e');
     }

@@ -240,6 +240,7 @@ internal fun ExtraWindow(
                                 }
                             }
 
+                            val lastDownloadClickMs = remember(result.track.id) { longArrayOf(0L) }
                             SwitchingMusicRecognizerTheme(
                                 seedColor = currentTrack.properties.themeSeedColor?.run(::Color),
                                 style = ThemePaletteStyle,
@@ -257,6 +258,11 @@ internal fun ExtraWindow(
                                                 },
                                                 onCloseClickLabel = stringResource(StringsR.string.close),
                                                 onDownloadClick = {
+                                                    val now = android.os.SystemClock.elapsedRealtime()
+                                                    if (now - lastDownloadClickMs[0] < 500L) {
+                                                        return@ExtraWindowContainer
+                                                    }
+                                                    lastDownloadClickMs[0] = now
                                                     val intent = deeplinkRouter.getDownloadSheetIntent(
                                                         title = currentTrack.title,
                                                         artist = currentTrack.artist,
@@ -306,6 +312,11 @@ internal fun ExtraWindow(
                                                 },
                                                 onCloseClickLabel = stringResource(StringsR.string.close),
                                                 onDownloadClick = {
+                                                    val now = android.os.SystemClock.elapsedRealtime()
+                                                    if (now - lastDownloadClickMs[0] < 500L) {
+                                                        return@ExtraWindowContainer
+                                                    }
+                                                    lastDownloadClickMs[0] = now
                                                     val intent = deeplinkRouter.getDownloadSheetIntent(
                                                         title = currentTrack.title,
                                                         artist = currentTrack.artist,

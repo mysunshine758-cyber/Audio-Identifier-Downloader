@@ -39,7 +39,7 @@ class BackupNotificationHelper @Inject constructor(
         }
         val contentIntent = createPendingIntentForDeeplink(deeplinkRouter.getDeepLinkIntentToBackupRestore())
         val notification = NotificationCompat.Builder(appContext, CHANNEL_ID_BACKUP)
-            .setSmallIcon(UiR.drawable.ic_notification_ready)
+            .setSmallIcon(UiR.drawable.aid_notification)
             .setContentTitle(appContext.getString(StringsR.string.auto_backup_notification_title))
             .setContentText(body)
             .setStyle(NotificationCompat.BigTextStyle().bigText(body))

@@ -51,6 +51,9 @@ object SpotiFLACBridge {
     @Volatile
     private var pendingOverlayPayload: Map<String, Any?>? = null
 
+    @Volatile
+    private var pendingOverlayRelaunchPayload: Map<String, Any?>? = null
+
     @Synchronized
     internal fun getOrCreateDelegate(context: Context): MainActivity {
         val existing = sharedEngineDelegate
@@ -230,13 +233,49 @@ object SpotiFLACBridge {
         return current
     }
 
-    internal fun clearPendingOverlayDownloadRequest() {
-        pendingOverlayPayload = null
+    internal fun clearPendingOverlayDownloadRequest(requestId: String? = null) {
+        if (requestId == null || pendingOverlayPayload?.get("requestId") == requestId) {
+            pendingOverlayPayload = null
+        }
     }
 
-    internal fun closeActiveOverlaySheet() {
-        clearPendingOverlayDownloadRequest()
-        activeOverlaySheet?.get()?.finishOverlayFromFlutter()
+    internal fun queueOverlayRelaunch(payload: Map<String, Any?>) {
+        pendingOverlayRelaunchPayload = payload
+    }
+
+    internal fun consumeOverlayRelaunch(): Map<String, Any?>? {
+        val current = pendingOverlayRelaunchPayload
+        pendingOverlayRelaunchPayload = null
+        return current
+    }
+
+    internal fun relaunchFloatingDownloadSheet(context: Context, payload: Map<String, Any?>) {
+        val relaunchIntent = createFloatingDownloadSheetIntent(
+            context = context,
+            title = payload["title"] as? String ?: "",
+            artist = payload["artist"] as? String ?: "",
+            album = payload["album"] as? String,
+            isrc = payload["isrc"] as? String,
+            durationMs = (payload["durationMs"] as? Number)?.toLong(),
+            artworkUrl = payload["artworkUrl"] as? String,
+            spotifyUrl = payload["spotifyUrl"] as? String,
+            tidalUrl = payload["tidalUrl"] as? String,
+            deezerUrl = payload["deezerUrl"] as? String,
+            appleMusicUrl = payload["appleMusicUrl"] as? String,
+        ).apply {
+            (payload["requestId"] as? String)?.let { putExtra(EXTRA_OVERLAY_REQUEST_ID, it) }
+        }
+        try {
+            context.startActivity(relaunchIntent)
+        } catch (_: Exception) {}
+    }
+
+    internal fun closeActiveOverlaySheet(requestId: String? = null) {
+        clearPendingOverlayDownloadRequest(requestId)
+        val sheet = activeOverlaySheet?.get()
+        if (requestId == null || sheet?.currentRequestId() == requestId) {
+            sheet?.finishOverlayFromFlutter()
+        }
     }
 
     class HostController internal constructor(
@@ -246,9 +285,11 @@ object SpotiFLACBridge {
     ) {
         private var attachedContainerId: Int = 0
         private var lastWorkspaceActive: Boolean = false
+        private var hasCompletedInitialAttach: Boolean = false
 
         fun ensureFragmentAttached(containerId: Int) {
             attachedContainerId = containerId
+            hasCompletedInitialAttach = true
             val fm = activity.supportFragmentManager
             val existing = fm.findFragmentByTag(FRAGMENT_TAG)
             if (existing == null) {
@@ -278,7 +319,10 @@ object SpotiFLACBridge {
             if (!delegate.isActiveDelegate()) {
                 delegate.initializeEngine()
             }
-            if (attachedContainerId != 0) {
+            // Only re-attach the hidden main SpotiFLAC fragment when the SpotiFLAC tab is
+            // active (or once at cold start so EagerInitialization runs). Skipping re-attach on
+            // Audile avoids fragment detach/reattach thrash around floating download sheets.
+            if (attachedContainerId != 0 && (lastWorkspaceActive || !hasCompletedInitialAttach)) {
                 ensureFragmentAttached(attachedContainerId)
             }
             delegate.setWorkspaceActive(lastWorkspaceActive)
@@ -292,6 +336,9 @@ object SpotiFLACBridge {
 
         fun setWorkspaceActive(active: Boolean) {
             lastWorkspaceActive = active
+            if (active && attachedContainerId != 0 && !hasActiveOverlaySheet()) {
+                ensureFragmentAttached(attachedContainerId)
+            }
             delegate.setWorkspaceActive(active)
         }
 

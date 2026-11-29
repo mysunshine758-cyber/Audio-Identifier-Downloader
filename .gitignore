@@ -9,6 +9,7 @@ Thumbs.db
 
 # Android & Gradle Build files
 build/
+**/build/
 .gradle/
 out/
 release/
@@ -51,29 +52,27 @@ lint/reports/
 # core/recognition/src/main/jniLibs/*
 *.so
 
-# Local secrets, sessions and release signing material
-.env
-.env.*
-!.env.example
+# Local checkpoints and personal artifacts
+backups/
+verification-investigation/
+*.bak
+*.backup
+*.dump
+*.db
+*.sqlite
+*.sqlite3
+
+# Credentials, sessions and signing material
 *.jks
 *.keystore
 *.p12
+*.pfx
 *.pem
-keystore.properties
-signing.properties
-credentials.json
-google-services.json
-auth-sessions/
-sessions/
-
-# Local tool output, caches and archived checkpoints
-backups/
-verification-investigation/
-**/target/
-**/.dart_tool/
-**/.android/
-**/.ios/
-**/ephemeral/
-**/plugins_build_output/
-*.sha256
-release-assets/
+*.key
+**/key.pem
+credentials.*
+secrets.*
+*token*
+*cookie*
+*session*
+*.env

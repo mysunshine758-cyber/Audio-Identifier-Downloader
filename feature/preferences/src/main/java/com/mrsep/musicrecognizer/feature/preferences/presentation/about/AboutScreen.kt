@@ -103,6 +103,13 @@ internal fun AboutScreen(
                 modifier = Modifier.padding(top = 2.dp, start = 16.dp, end = 16.dp)
             )
             Text(
+                text = stringResource(StringsR.string.app_tagline),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.primary,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(top = 8.dp, start = 16.dp, end = 16.dp)
+            )
+            Text(
                 text = version,
                 textAlign = TextAlign.Center,
                 fontWeight = FontWeight.SemiBold,
@@ -205,7 +212,7 @@ private fun AppLogo(
         contentAlignment = Alignment.Center
     ) {
         Icon(
-            painter = painterResource(UiR.drawable.ic_retro_microphone),
+            painter = painterResource(UiR.drawable.aid_brand_mark),
             contentDescription = null,
             modifier = Modifier
                 .size(84.dp)

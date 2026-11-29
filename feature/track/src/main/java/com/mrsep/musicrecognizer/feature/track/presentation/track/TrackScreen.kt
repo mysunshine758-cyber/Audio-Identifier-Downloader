@@ -115,6 +115,7 @@ internal fun TrackScreen(
 
             val trackExistenceState by viewModel.trackExistingState.collectAsStateWithLifecycle()
             var trackDismissed by rememberSaveable { mutableStateOf(false) }
+            val lastDownloadClickMs = remember(uiState.track.id) { longArrayOf(0L) }
             LaunchedEffect(trackExistenceState) {
                 if (!trackExistenceState && !trackDismissed) onTrackDeleted()
             }
@@ -206,9 +207,13 @@ internal fun TrackScreen(
                                         showSearchBottomSheet = true
                                     },
                                     onDownloadClick = {
-                                        context.startActivity(
-                                            viewModel.getDownloadSheetIntent(uiState.track)
-                                        )
+                                        val now = android.os.SystemClock.elapsedRealtime()
+                                        if (now - lastDownloadClickMs[0] >= 500L) {
+                                            lastDownloadClickMs[0] = now
+                                            context.startActivity(
+                                                viewModel.getDownloadSheetIntent(uiState.track)
+                                            )
+                                        }
                                     },
                                     onRetryRequested = {
                                         trackDismissed = true

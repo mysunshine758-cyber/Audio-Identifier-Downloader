@@ -76,10 +76,6 @@ android {
         isCoreLibraryDesugaringEnabled = true
     }
     packaging {
-        resources {
-            excludes += "/META-INF/{AL2.0,LGPL2.1}"
-            resources.excludes += "DebugProbesKt.bin"
-        }
         jniLibs {
             useLegacyPackaging = false
             pickFirsts += "**/libc++_shared.so"
@@ -104,6 +100,9 @@ android {
                 "META-INF/AL2.0",
                 "META-INF/LGPL2.1",
                 "META-INF/**/LICENSE.txt",
+                "META-INF/*.version",
+                "META-INF/INDEX.LIST",
+                "META-INF/DEPENDENCIES",
                 "google/protobuf/*.proto",
                 "src/google/protobuf/*.proto",
             )
@@ -136,6 +135,24 @@ aboutLibraries {
 
 hilt {
     enableAggregatingTask = true
+}
+
+// Prevent AGP's incremental ZFile updater from leaving multi-megabyte zeroed
+// gaps inside rebuilt APKs whenever DEX/native libs shrink or reorder.
+tasks.configureEach {
+    if (name.startsWith("package") && (name.endsWith("Debug") || name.endsWith("Release"))) {
+        doFirst {
+            outputs.files.files.forEach { outputDirOrFile ->
+                if (outputDirOrFile.isDirectory) {
+                    outputDirOrFile.walkTopDown()
+                        .filter { it.isFile && it.extension == "apk" }
+                        .forEach { it.delete() }
+                } else if (outputDirOrFile.isFile && outputDirOrFile.extension == "apk") {
+                    outputDirOrFile.delete()
+                }
+            }
+        }
+    }
 }
 
 dependencies {

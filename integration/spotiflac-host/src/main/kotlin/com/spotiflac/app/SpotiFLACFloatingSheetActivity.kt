@@ -49,6 +49,7 @@ class SpotiFLACFloatingSheetActivity : FragmentActivity() {
     private var webViewActive: Boolean = false
     private var grantDelivered: Boolean = false
     private var closing = false
+    private var activeRequestId: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge(
@@ -99,15 +100,26 @@ class SpotiFLACFloatingSheetActivity : FragmentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
+        if (intent.getBooleanExtra(SpotiFLACBridge.EXTRA_RESUME_OVERLAY_ONLY, false)) {
+            if (!closing && !isFinishing && !isDestroyed) {
+                delegate.bindUiHost(this, safLauncher)
+                delegate.intent = intent
+            }
+            return
+        }
+        val payload = extractPayload(intent) ?: return
+        // If this singleTask instance is already finishing, queue a clean relaunch
+        // once onDestroy finishes instead of dispatching into a dying Activity.
+        if (closing || isFinishing || isDestroyed) {
+            SpotiFLACBridge.queueOverlayRelaunch(payload)
+            return
+        }
         delegate.bindUiHost(this, safLauncher)
         delegate.intent = intent
         if (!delegate.isActiveDelegate()) {
             delegate.initializeEngine()
         }
-        if (intent.getBooleanExtra(SpotiFLACBridge.EXTRA_RESUME_OVERLAY_ONLY, false)) {
-            return
-        }
-        dispatchTrackIntent(intent)
+        dispatchPayload(payload)
     }
 
     override fun onResume() {
@@ -151,15 +163,21 @@ class SpotiFLACFloatingSheetActivity : FragmentActivity() {
     override fun onDestroy() {
         destroyVerificationWebViewImmediate()
         SpotiFLACBridge.unregisterOverlayActivity(this)
-        if (!closing) {
-            SpotiFLACBridge.clearPendingOverlayDownloadRequest()
-            delegate.cancelOverlayDownloadSheet()
+        val pendingRelaunch = SpotiFLACBridge.consumeOverlayRelaunch()
+        if (!closing && pendingRelaunch == null) {
+            SpotiFLACBridge.clearPendingOverlayDownloadRequest(activeRequestId)
+            delegate.cancelOverlayDownloadSheet(activeRequestId)
         }
         delegate.unbindUiHost(this)
         SpotiFLACBridge.restoreWorkspaceBindingAfterOverlay()
         rootLayout = null
         super.onDestroy()
+        if (pendingRelaunch != null) {
+            SpotiFLACBridge.relaunchFloatingDownloadSheet(applicationContext, pendingRelaunch)
+        }
     }
+
+    internal fun currentRequestId(): String? = activeRequestId
 
     internal fun startVerificationWebView(
         url: String,
@@ -488,6 +506,11 @@ class SpotiFLACFloatingSheetActivity : FragmentActivity() {
             finishOverlayFromFlutter()
             return
         }
+        dispatchPayload(payload)
+    }
+
+    private fun dispatchPayload(payload: Map<String, Any?>) {
+        activeRequestId = payload["requestId"] as? String
         SpotiFLACBridge.setPendingOverlayDownloadRequest(payload)
         delegate.showOverlayDownloadSheet(payload)
     }

@@ -37,6 +37,7 @@ class _FloatingDownloadOverlayHostState
     extends ConsumerState<FloatingDownloadOverlayHost> {
   final GlobalKey<NavigatorState> _overlayNavKey = GlobalKey<NavigatorState>();
   String? _presentedRequestId;
+  int _presentationSerial = 0;
   bool _sheetOpen = false;
   Future<void>? _pendingQueueConfirm;
 
@@ -44,7 +45,7 @@ class _FloatingDownloadOverlayHostState
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _presentForRequest(widget.request);
+      unawaited(_presentForRequest(widget.request));
     });
   }
 
@@ -53,7 +54,7 @@ class _FloatingDownloadOverlayHostState
     super.didUpdateWidget(oldWidget);
     if (widget.request.requestId != oldWidget.request.requestId) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        _presentForRequest(widget.request);
+        unawaited(_presentForRequest(widget.request));
       });
     }
   }
@@ -64,33 +65,66 @@ class _FloatingDownloadOverlayHostState
     String quality,
     String service,
   ) async {
-    final queueNotifier = container.read(downloadQueueProvider.notifier);
-    queueNotifier.addToQueue(track, service, qualityOverride: quality);
-    // Keep SpotiFLACFloatingSheetActivity alive briefly while Android
-    // DownloadService starts in the foreground; afterwards background download
-    // continues safely once the overlay Activity finishes.
-    if (Platform.isAndroid) {
-      final deadline = DateTime.now().add(const Duration(milliseconds: 1600));
-      while (DateTime.now().isBefore(deadline)) {
-        try {
-          if (await PlatformBridge.isDownloadServiceRunning()) break;
-        } catch (_) {}
-        await Future<void>.delayed(const Duration(milliseconds: 25));
+    try {
+      final queueNotifier = container.read(downloadQueueProvider.notifier);
+      queueNotifier.addToQueue(track, service, qualityOverride: quality);
+      // Keep SpotiFLACFloatingSheetActivity alive briefly while Android
+      // DownloadService starts in the foreground; afterwards background download
+      // continues safely once the overlay Activity finishes.
+      if (Platform.isAndroid) {
+        final deadline = DateTime.now().add(const Duration(milliseconds: 1000));
+        while (DateTime.now().isBefore(deadline)) {
+          try {
+            if (await PlatformBridge.isDownloadServiceRunning()) break;
+          } catch (_) {}
+          await Future<void>.delayed(const Duration(milliseconds: 30));
+        }
       }
+    } catch (e) {
+      _log.w('Failed waiting for foreground download handoff: $e');
     }
   }
 
   Future<void> _presentForRequest(OverlayDownloadRequest request) async {
     if (!mounted || _presentedRequestId == request.requestId) return;
-    final navContext = _overlayNavKey.currentContext;
-    final navState = _overlayNavKey.currentState;
-    if (navContext == null || navState == null) return;
+    final localSerial = ++_presentationSerial;
+    _presentedRequestId = request.requestId;
+
+    var navContext = _overlayNavKey.currentContext;
+    var navState = _overlayNavKey.currentState;
+    for (
+      var attempt = 0;
+      attempt < 10 && (navContext == null || navState == null);
+      attempt++
+    ) {
+      await WidgetsBinding.instance.endOfFrame;
+      if (!mounted || localSerial != _presentationSerial) return;
+      navContext = _overlayNavKey.currentContext;
+      navState = _overlayNavKey.currentState;
+    }
+    if (navContext == null || navState == null) {
+      _log.w(
+        'Overlay navigator unavailable for ${request.requestId}; closing sheet',
+      );
+      await OverlayDownloadBridge.closeNativeOverlay(
+        requestId: request.requestId,
+      );
+      return;
+    }
 
     if (_sheetOpen) {
       navState.popUntil((route) => route.isFirst);
+      await WidgetsBinding.instance.endOfFrame;
+      if (!mounted || localSerial != _presentationSerial) return;
+      navContext = _overlayNavKey.currentContext;
+      if (navContext == null) {
+        await OverlayDownloadBridge.closeNativeOverlay(
+          requestId: request.requestId,
+        );
+        return;
+      }
     }
 
-    _presentedRequestId = request.requestId;
     _sheetOpen = true;
     _pendingQueueConfirm = null;
 
@@ -123,6 +157,10 @@ class _FloatingDownloadOverlayHostState
           return Padding(
             padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
             child: SpotiFLACGlassPanel.overlay(
+              // Behind a transparent overlay Activity there is no Flutter scene to blur;
+              // skip the expensive offscreen BackdropFilter pass for fluid sheet slides.
+              blurEnabled: false,
+              tintOpacity: 0.96,
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -134,16 +172,18 @@ class _FloatingDownloadOverlayHostState
           );
         },
       );
-      if (_pendingQueueConfirm != null) {
+      if (localSerial == _presentationSerial && _pendingQueueConfirm != null) {
         await _pendingQueueConfirm;
       }
     } catch (e, stack) {
       _log.e('Error presenting overlay download sheet: $e', e, stack);
     } finally {
-      _sheetOpen = false;
-      _pendingQueueConfirm = null;
-      if (_presentedRequestId == request.requestId) {
-        await OverlayDownloadBridge.closeNativeOverlay();
+      if (localSerial == _presentationSerial) {
+        _sheetOpen = false;
+        _pendingQueueConfirm = null;
+        await OverlayDownloadBridge.closeNativeOverlay(
+          requestId: request.requestId,
+        );
       }
     }
   }
@@ -324,11 +364,20 @@ class _FloatingDownloadSheetFlowState
     });
 
     try {
-      await ref.read(extensionProvider.notifier).ensureInitialized();
+      await ref
+          .read(extensionProvider.notifier)
+          .ensureInitialized()
+          .timeout(const Duration(seconds: 12));
       if (retrySetup) {
-        await ref.read(defaultExtensionSetupProvider.notifier).retrySetup();
+        await ref
+            .read(defaultExtensionSetupProvider.notifier)
+            .retrySetup()
+            .timeout(const Duration(seconds: 15), onTimeout: () {});
       } else {
-        await ref.read(defaultExtensionSetupProvider.notifier).waitIfRunning();
+        await ref
+            .read(defaultExtensionSetupProvider.notifier)
+            .waitIfRunning()
+            .timeout(const Duration(seconds: 8), onTimeout: () {});
       }
       if (!mounted || generation != _resolveGeneration) return;
 
@@ -417,9 +466,13 @@ class _FloatingDownloadSheetFlowState
         .where((u) => u.trim().isNotEmpty);
     for (final url in urls) {
       try {
-        final handlerId = await PlatformBridge.findURLHandler(url);
+        final handlerId = await PlatformBridge.findURLHandler(
+          url,
+        ).timeout(const Duration(seconds: 6));
         if (handlerId == null) continue;
-        final result = await PlatformBridge.handleURLWithExtension(url);
+        final result = await PlatformBridge.handleURLWithExtension(
+          url,
+        ).timeout(const Duration(seconds: 8));
         if (result != null &&
             result['type'] == 'track' &&
             result['track'] is Map) {
@@ -475,23 +528,17 @@ class _FloatingDownloadSheetFlowState
                 provider.searchBehavior?.filterIdForKind('track') ??
                 provider.searchBehavior?.filters.firstOrNull?.id ??
                 'tracks';
-            rawMaps = await _withVerificationRetry(
+            rawMaps = await PlatformBridge.customSearchWithExtension(
               provider.id,
-              () => PlatformBridge.customSearchWithExtension(
-                provider.id,
-                query,
-                options: {'filter': filter, 'limit': 15},
-              ),
-            );
+              query,
+              options: {'filter': filter, 'limit': 15},
+            ).timeout(const Duration(seconds: 10));
           } else {
-            rawMaps = await _withVerificationRetry(
+            rawMaps = await PlatformBridge.searchTracksWithMetadataProvider(
               provider.id,
-              () => PlatformBridge.searchTracksWithMetadataProvider(
-                provider.id,
-                query,
-                limit: 15,
-              ),
-            );
+              query,
+              limit: 15,
+            ).timeout(const Duration(seconds: 10));
           }
           for (final map in rawMaps) {
             final track = Track.fromBackendMap(map, source: provider.id);
@@ -691,6 +738,12 @@ class _FloatingDownloadSheetFlowState
     String quality,
     String service,
   ) async {
+    if (_stage == _FlowStage.checkingAuth ||
+        _stage == _FlowStage.verification ||
+        _completingVerification ||
+        _verificationCompleted) {
+      return;
+    }
     final generation = ++_resolveGeneration;
     _teardownVerificationResources();
     setState(() {

@@ -369,8 +369,9 @@ class MainActivity(
         overlayChannel?.invokeMethod("showOverlayDownloadSheet", payload)
     }
 
-    internal fun cancelOverlayDownloadSheet() {
-        overlayChannel?.invokeMethod("cancelOverlayDownloadSheet", null)
+    internal fun cancelOverlayDownloadSheet(requestId: String? = null) {
+        val args = requestId?.let { mapOf("requestId" to it) }
+        overlayChannel?.invokeMethod("cancelOverlayDownloadSheet", args)
     }
 
     internal fun notifyVerificationGrant(payload: String) {
@@ -655,7 +656,8 @@ class MainActivity(
                     result.success(SpotiFLACBridge.consumePendingOverlayDownloadRequest())
                 }
                 "closeOverlayDownloadSheet" -> {
-                    SpotiFLACBridge.closeActiveOverlaySheet()
+                    val requestId = call.argument<String>("requestId")
+                    SpotiFLACBridge.closeActiveOverlaySheet(requestId)
                     result.success(null)
                 }
                 "startVerificationWebView" -> {

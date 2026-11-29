@@ -214,7 +214,7 @@ class MusicRecognizerApp : Application(), SingletonImageLoader.Factory, Configur
     private fun enableStrictMode() {
         StrictMode.setThreadPolicy(
             StrictMode.ThreadPolicy.Builder()
-                .detectAll()
+                .detectNetwork()
                 .penaltyLog()
                 .build()
         )

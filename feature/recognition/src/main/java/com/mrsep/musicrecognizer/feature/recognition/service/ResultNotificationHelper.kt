@@ -176,7 +176,7 @@ class ResultNotificationHelper @Inject constructor(
         val notificationTag = track.id
 
         val notification = NotificationCompat.Builder(appContext, channelId)
-            .setSmallIcon(UiR.drawable.ic_notification_ready)
+            .setSmallIcon(UiR.drawable.aid_notification)
             .setBadgeIconType(NotificationCompat.BADGE_ICON_LARGE)
             .setOnlyAlertOnce(false)
             .setShowWhen(true)
@@ -482,7 +482,7 @@ class ResultNotificationHelper @Inject constructor(
 
     private fun resultNotificationBuilder(channelId: String): NotificationCompat.Builder {
         return NotificationCompat.Builder(appContext, channelId)
-            .setSmallIcon(UiR.drawable.ic_notification_ready)
+            .setSmallIcon(UiR.drawable.aid_notification)
             .setBadgeIconType(NotificationCompat.BADGE_ICON_LARGE)
             .setOnlyAlertOnce(false)
             .setShowWhen(true)
@@ -495,7 +495,7 @@ class ResultNotificationHelper @Inject constructor(
 
     private fun resultsSummaryNotificationBuilder(channelId: String): NotificationCompat.Builder {
         return NotificationCompat.Builder(appContext, channelId)
-            .setSmallIcon(UiR.drawable.ic_notification_ready)
+            .setSmallIcon(UiR.drawable.aid_notification)
             .setBadgeIconType(NotificationCompat.BADGE_ICON_LARGE)
             .setOnlyAlertOnce(true)
             .setShowWhen(true)

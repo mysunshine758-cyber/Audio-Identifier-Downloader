@@ -21,7 +21,7 @@ class ServiceNotificationHelper @Inject constructor(
 
     private fun statusNotificationBuilder(): NotificationCompat.Builder {
         return NotificationCompat.Builder(appContext, NOTIFICATION_CHANNEL_ID_STATUS)
-            .setSmallIcon(UiR.drawable.ic_notification_ready)
+            .setSmallIcon(UiR.drawable.aid_notification)
             .setOnlyAlertOnce(true)
             .setShowWhen(false)
             .setOngoing(true) // Can be dismissed by user since API 34
@@ -76,7 +76,7 @@ class ServiceNotificationHelper @Inject constructor(
         return statusNotificationBuilder()
             .setContentTitle(title)
             .setContentText(body)
-            .setSmallIcon(UiR.drawable.ic_notification_listening)
+            .setSmallIcon(UiR.drawable.aid_notification)
             .setStyle(
                 NotificationCompat.BigTextStyle()
                     .setBigContentTitle(title)

@@ -2,6 +2,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="app_name" translatable="false">AID</string>
     <string name="app_full_name" translatable="false">Audio Identifier &amp; Downloader</string>
+    <string name="app_tagline" translatable="false">Every sound. Every discovery.</string>
     <string name="format_file_provider_authority" translatable="false">%s.fileprovider</string>
     <string name="main_screen_tap_to_recognize">Tap to recognize</string>
     <string name="main_screen_listening">Listening</string>

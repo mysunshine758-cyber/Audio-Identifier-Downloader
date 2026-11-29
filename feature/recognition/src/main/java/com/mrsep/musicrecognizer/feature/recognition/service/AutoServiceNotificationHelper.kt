@@ -125,7 +125,7 @@ class AutoServiceNotificationHelper @Inject constructor(
             openAppPendingIntent()
         }
         val notification = NotificationCompat.Builder(appContext, NOTIFICATION_CHANNEL_ID_STATUS)
-            .setSmallIcon(UiR.drawable.ic_notification_ready)
+            .setSmallIcon(UiR.drawable.aid_notification)
             .setShowWhen(true)
             .setAutoCancel(true)
             .setOngoing(false)
@@ -145,7 +145,7 @@ class AutoServiceNotificationHelper @Inject constructor(
         val title = appContext.getString(StringsR.string.notification_auto_recognition_status_title_off)
         val message = appContext.getString(StringsR.string.notification_auto_recognition_status_time_limit)
         val notification = NotificationCompat.Builder(appContext, NOTIFICATION_CHANNEL_ID_STATUS)
-            .setSmallIcon(UiR.drawable.ic_notification_ready)
+            .setSmallIcon(UiR.drawable.aid_notification)
             .setShowWhen(true)
             .setOngoing(false)
             .setSilent(true)
