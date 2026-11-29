@@ -1,10 +1,3 @@
-> [!WARNING]
-> **Free and Open-Source Android is under threat.**
->
-> Google will turn Android into a locked-down platform, restricting your essential freedom to install apps of your choice. Make your voice heard.
->
-> [**Keep Android Open**](https://keepandroidopen.org/).
-
 # AID — Audio Identifier & Downloader
 
 <p align="center"><img src="assets/branding/aid-logo-horizontal.svg" alt="AID — Audio Identifier & Downloader" width="720"></p>
