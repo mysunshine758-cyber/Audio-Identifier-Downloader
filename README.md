@@ -16,8 +16,7 @@
 AID identifies music and provides an integrated workspace for authorized audio downloads. Use it only for audio you are legally permitted to save.
 
 ## Download Latest APK
-
-**Coming soon:** the first verified release will be available at [Download AID for Android](https://github.com/mysunshine758-cyber/Audio-Identifier-Downloader/releases/latest/download/AID-Android-arm64.apk).
+first verified release is  available at [Download AID for Android](https://github.com/mysunshine758-cyber/Audio-Identifier-Downloader/releases/latest/download/AID-Android-arm64.apk).
 
 The current debug APK is for development and manual verification only; it is not a public release.
 
