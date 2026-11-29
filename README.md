@@ -25,9 +25,10 @@ AID identifies music and provides a focused workspace for authorized audio downl
 ## Screenshots
 
 <p>
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/00.png" alt="AID recognition screen" width="180">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/01.png" alt="AID track screen" width="180">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/02.png" alt="AID library screen" width="180">
+  <img src="assets/screenshots/01-recognition.jpeg" alt="Tap to recognize" width="190">
+  <img src="assets/screenshots/02-music-discovery.jpeg" alt="SpotiFLAC Home" width="190">
+  <img src="assets/screenshots/03-setup.jpeg" alt="Set up AID" width="190">
+  <img src="assets/screenshots/04-quick-settings.jpeg" alt="Music in one tap" width="190">
 </p>
 
 ## Installation
