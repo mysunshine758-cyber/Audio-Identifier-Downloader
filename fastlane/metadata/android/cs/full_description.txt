@@ -1,0 +1,10 @@
+<b>Audile</b> je open-source aplikace pro rozpoznávání hudby, která vám pomůže rychle a přesně identifikovat skladbu hrající ve vašem okolí.
+Aplikace integruje služby AudD, ACRCloud a Shazam pro rozpoznávání skladeb a využívá Odesli k získání dalších odkazů na skladbu pro jednotlivé platformy.
+
+<b>Funkce:</b>
+
+<b>Rozpoznávání</b> - Audile vám umožní rozpoznat skladbu jedním klepnutím. Aplikace dokáže nahrávat z mikrofonu nebo ze zvuku zařízení, včetně hudby přehrávané přes sluchátka. Pokud jste offline, nahrávku lze uložit a rozpoznávání bude pokračovat, jakmile budete znovu online.
+<b>Automatické rozpoznávání</b> - Aplikace dokáže spouštět rozpoznávání na pozadí v pravidelných intervalech a upozornit vás na každou nalezenou shodu. Tato funkce využívá pouze mikrofon.
+<b>Používání na pozadí</b> - Používejte aplikaci plynule z panelu oznámení, widgetu na domovské obrazovce, plovoucího tlačítka nebo dlaždice rychlého nastavení. Spusťte rozpoznávání a získejte výsledek bez spouštění aplikace.
+<b>Informace o skladbách</b> - Po úspěšném rozpoznání aplikace vyhledá text písně a odkazy na skladbu v hudebních službách. Rozpoznané skladby se ukládají do knihovny, kde v nich můžete vyhledávat nebo si je označit jako oblíbené.
+<b>Zálohování a předvolby</b> - Data aplikace lze zálohovat a obnovit a skladby lze exportovat do souboru CSV. Aplikace také nabízí různé možnosti přizpůsobení svého chování a vzhledu.

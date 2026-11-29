@@ -1,0 +1,45 @@
+@file:Suppress("UnstableApiUsage")
+
+pluginManagement {
+    includeBuild("build-logic")
+    repositories {
+        google {
+            content {
+                includeGroupByRegex("com\\.android.*")
+                includeGroupByRegex("com\\.google.*")
+                includeGroupByRegex("androidx.*")
+            }
+        }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+        maven { url = uri("integration/spotiflac_module/build/host/outputs/repo") }
+        maven { url = uri("https://storage.googleapis.com/download.flutter.io") }
+    }
+}
+rootProject.name = "Audile"
+include(":app")
+include(":integration:spotiflac-host")
+include(":core:audio")
+include(":core:common")
+include(":core:data")
+include(":core:database")
+include(":core:datastore")
+include(":core:domain")
+include(":core:metadata")
+include(":core:network")
+include(":core:recognition")
+include(":core:strings")
+include(":core:ui")
+include(":feature:recognition")
+include(":feature:track")
+include(":feature:library")
+include(":feature:preferences")
+include(":feature:backup")
+include(":feature:developer-mode")

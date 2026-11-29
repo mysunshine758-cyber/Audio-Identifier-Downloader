@@ -1,0 +1,10 @@
+<b>Audile</b> est une application de reconnaissance musicale open source qui vous permet d'identifier rapidement et précisément un morceau diffusé près de vous.
+L'application intègre AudD, ACRCloud et Shazam pour l'identification des chansons, et utilise Odesli pour récupérer des liens supplémentaires vers le titre sur diverses plateformes.
+
+<b>Fonctionnalités :</b>
+
+<b>Reconnaissance</b> - Audile vous permet d'identifier une chanson en un seul clic. L'application enregistre le son en cas d'absence de connexion Internet et reprend le processus de reconnaissance une fois la connexion rétablie. Vous pouvez personnaliser le comportement par défaut en cas d'échec de la reconnaissance (absence d'Internet, aucune correspondance ou autre erreur) via les préférences.
+<b>Utilisation en arrière-plan</b> - Utilisez l'application en toute fluidité depuis le volet des notifications, le widget de l'écran d'accueil, le bouton flottant ou la tuile des paramètres rapides. Gérez le processus de reconnaissance et accédez aux informations sur le titre sans lancer l'application.
+<b>Informations sur le titre</b> - Une fois le titre identifié, l'application affiche des informations détaillées : titre, artiste, album, année de sortie, pochette, paroles et liens vers le morceau sur les services musicaux populaires.
+<b>Bibliothèque</b> - Tous les titres reconnus sont conservés dans la bibliothèque de l'application. Vous pouvez filtrer la liste des titres, créer une collection de favoris, effectuer des recherches ou supprimer des morceaux.
+<b>Préférences</b> - L'application propose diverses options pour personnaliser son comportement et son apparence, accessibles depuis l'écran des paramètres.

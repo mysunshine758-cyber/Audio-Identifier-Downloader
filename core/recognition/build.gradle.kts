@@ -1,0 +1,80 @@
+@file:Suppress("UnstableApiUsage")
+
+import com.android.build.api.variant.LibraryVariant
+import com.mrsep.musicrecognizer.CargoNdkBuildTask
+
+plugins {
+    alias(libs.plugins.musicrecognizer.android.library)
+    alias(libs.plugins.musicrecognizer.hilt)
+    alias(libs.plugins.kotlin.serialization)
+}
+
+val arm64Only = providers.gradleProperty("aid.arm64Only").map(String::toBoolean).getOrElse(true)
+val songrecfpRelease = providers.gradleProperty("aid.songrecfpRelease").map(String::toBoolean).getOrElse(true)
+
+android {
+    namespace = "com.mrsep.musicrecognizer.core.recognition"
+    ndkVersion = libs.versions.ndk.get()
+
+    defaultConfig {
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        ndk {
+            abiFilters += if (arm64Only) {
+                listOf("arm64-v8a")
+            } else {
+                listOf("arm64-v8a", "armeabi-v7a", "x86_64", "x86")
+            }
+        }
+    }
+}
+
+// Build SongRec fingerprinting module
+
+val rustCrateDir = layout.projectDirectory.dir("native/songrecfp")
+val rustOutputRoot = layout.buildDirectory.dir("generated/rust/jniLibs")
+val rustTargetRoot = layout.buildDirectory.dir("rust-target")
+
+val abiFiltersForRust = android.defaultConfig.ndk.abiFilters.toList()
+val minSdkVersion = libs.versions.sdkMin.get().toInt()
+
+androidComponents.onVariants { variant: LibraryVariant ->
+    val taskName = "build${variant.name.replaceFirstChar(Char::uppercaseChar)}SongRecFP"
+    val buildRust = tasks.register<CargoNdkBuildTask>(taskName) {
+        group = "build"
+        description = "Build SongRecFP Rust library for ${variant.name}"
+
+        crateDir = rustCrateDir
+        variantName = variant.name
+        buildProfile = if (variant.buildType == "release" || songrecfpRelease) "release" else "debug"
+        minSdk = minSdkVersion
+        abis = abiFiltersForRust
+        outputDir = rustOutputRoot.map { it.dir(variant.name) }
+        cargoTargetDir = rustTargetRoot.map { it.dir(variant.name) }
+        ndkPath = androidComponents.sdkComponents.ndkDirectory.get().asFile.absolutePath
+    }
+    variant.sources.jniLibs?.addGeneratedSourceDirectory(buildRust, CargoNdkBuildTask::outputDir)
+}
+
+dependencies {
+    implementation(projects.core.domain)
+    implementation(projects.core.common)
+    implementation(projects.core.network)
+    implementation(projects.core.audio)
+    implementation(projects.core.metadata)
+
+    implementation(libs.kotlinx.serializationJson)
+    implementation(libs.uuidCreator)
+
+    testImplementation(libs.junit4)
+    testImplementation(libs.kotest)
+    testImplementation(libs.kotlinx.coroutinesTest)
+    testImplementation(libs.turbine)
+    testImplementation(libs.okhttp.mockWebServer)
+    testImplementation(libs.ktor.client.mock)
+    testImplementation(libs.slf4j.simple)
+
+    androidTestImplementation(libs.kotest)
+    androidTestImplementation(libs.androidx.test.ext.junit)
+    androidTestImplementation(libs.androidx.test.espresso.core)
+}

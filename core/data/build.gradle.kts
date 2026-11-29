@@ -1,0 +1,26 @@
+plugins {
+    alias(libs.plugins.musicrecognizer.android.library)
+    alias(libs.plugins.musicrecognizer.hilt)
+}
+
+android {
+    namespace = "com.mrsep.musicrecognizer.core.data"
+}
+
+dependencies {
+    implementation(projects.core.domain)
+    implementation(projects.core.metadata)
+    implementation(projects.core.database)
+    implementation(projects.core.datastore)
+    implementation(projects.core.network)
+    implementation(projects.core.common)
+
+    implementation(libs.kotlinx.coroutinesAndroid)
+    implementation(libs.androidx.core)
+
+    implementation(libs.androidx.media3.inspector)
+
+    testImplementation(libs.kotest)
+    testImplementation(libs.kotlinx.coroutinesTest)
+    testImplementation(libs.ktor.client.mock)
+}

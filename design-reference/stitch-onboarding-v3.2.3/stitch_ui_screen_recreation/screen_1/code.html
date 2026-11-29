@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Set up AID</title>
+<!-- Load Tailwind CSS v3 -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style data-purpose="custom-typography">
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+  </style>
+<style data-purpose="custom-background">
+    /* Subtle organic top-right wavy background decoration matching screenshot */
+    .bg-top-wave {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 240px;
+      pointer-events: none;
+      background: radial-gradient(circle at 100% 0%, rgba(206, 233, 252, 0.45) 0%, rgba(225, 243, 253, 0.2) 50%, rgba(248, 250, 252, 0) 75%);
+      z-index: 0;
+    }
+    
+    .wave-decoration {
+      position: absolute;
+      top: -20px;
+      right: -30px;
+      width: 320px;
+      height: 180px;
+      background: radial-gradient(ellipse at 80% 20%, rgba(215, 238, 253, 0.6) 0%, rgba(230, 245, 255, 0.3) 55%, transparent 70%);
+      border-radius: 40% 60% 70% 30% / 40% 50% 60% 55%;
+      filter: blur(20px);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="bg-[#F8FAFC] text-[#0F172A] flex justify-center min-h-screen">
+<!-- Mobile Viewport Wrapper -->
+<div class="relative w-full max-w-[420px] bg-[#FBFDFE] min-h-screen flex flex-col justify-between overflow-hidden shadow-2xl">
+<!-- Top Decorative Gradient Wave -->
+<div class="bg-top-wave"></div>
+<div class="wave-decoration"></div>
+<div class="relative z-10 flex-1 flex flex-col px-6 pt-3 pb-8">
+<!-- BEGIN: StatusBar -->
+<header class="flex justify-between items-center text-[14px] font-semibold tracking-tight text-neutral-800 pt-1 pb-4">
+<!-- Time -->
+<span class="pl-1 text-[15px] font-medium tracking-normal text-neutral-700">11:11</span>
+<!-- Status Icons -->
+<div class="flex items-center space-x-1.5 pr-0.5 text-neutral-700">
+<!-- Wi-Fi Icon -->
+<svg class="w-4 h-4 fill-current" viewbox="0 0 24 24">
+<path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98C20.93 5.9 16.69 4 12 4z"></path>
+</svg>
+<!-- Battery Charging Icon -->
+<div class="flex items-center space-x-0.5">
+<!-- Bolt inside or beside battery -->
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24">
+<path d="M7 2v11h3v9l7-12h-4l3-8z"></path>
+</svg>
+<span class="text-[13px] font-semibold ml-0.5">96%</span>
+</div>
+</div>
+</header>
+<!-- END: StatusBar -->
+<!-- BEGIN: AppHeader -->
+<section class="mt-4 mb-5" data-purpose="header-section">
+<!-- Logo / Soundwave Icon -->
+<div class="w-[50px] h-[50px] rounded-[16px] bg-[#E3F2FD] flex items-center justify-center space-x-[3.5px] p-2.5 mb-5 shadow-sm">
+<span class="w-[3.5px] h-3.5 bg-[#0277BD] rounded-full"></span>
+<span class="w-[3.5px] h-6 bg-[#0277BD] rounded-full"></span>
+<span class="w-[3.5px] h-4 bg-[#0277BD] rounded-full"></span>
+<span class="w-[3.5px] h-5 bg-[#0277BD] rounded-full"></span>
+</div>
+<!-- Title -->
+<h1 class="text-[34px] font-[700] tracking-tight text-neutral-900 leading-[1.15] mb-2.5">
+          Set up AID
+        </h1>
+<!-- Subtitle -->
+<p class="text-[16px] leading-[1.4] text-neutral-600 font-[400] max-w-[340px]">
+          Enable the access AID needs to recognize and download music.
+        </p>
+</section>
+<!-- END: AppHeader -->
+<!-- BEGIN: PermissionsContent -->
+<main class="flex-1 space-y-5" data-purpose="permissions-list">
+<!-- SECTION 1: App access -->
+<div>
+<h2 class="text-[15px] font-[600] text-neutral-600 mb-2 pl-0.5">
+            App access
+          </h2>
+<div class="space-y-2.5">
+<!-- Microphone Card -->
+<div class="bg-white rounded-[20px] p-4 border border-[#EDF1F5] shadow-[0_1px_3px_rgba(0,0,0,0.02)] flex items-center justify-between" data-purpose="permission-microphone">
+<div class="flex items-start space-x-3.5 pr-2">
+<!-- Icon container -->
+<div class="w-[46px] h-[46px] rounded-[14px] bg-[#E1F3FE] flex-shrink-0 flex items-center justify-center text-[#0277BD] mt-0.5">
+<svg class="w-6 h-6 stroke-[1.8]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M19 11a7 7 0 01-14 0m14 0a7 7 0 01-14 0m7 7v4m-4 0h8m-4-8a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<!-- Text Details -->
+<div class="flex flex-col">
+<h3 class="text-[16px] font-[700] text-neutral-900 leading-tight">Microphone</h3>
+<p class="text-[13px] text-neutral-600 leading-snug mt-0.5">Recognize music through the microphone.</p>
+<span class="text-[13px] font-[700] text-neutral-800 mt-1">Not granted</span>
+</div>
+</div>
+<!-- Allow Button -->
+<button class="flex-shrink-0 px-5 py-2 rounded-full bg-[#E5F3FD] text-[#00689C] text-[14px] font-[700] active:scale-95 transition-transform" data-purpose="allow-button" type="button">
+                Allow
+              </button>
+</div>
+<!-- Notifications Card -->
+<div class="bg-white rounded-[20px] p-4 border border-[#EDF1F5] shadow-[0_1px_3px_rgba(0,0,0,0.02)] flex items-center justify-between" data-purpose="permission-notifications">
+<div class="flex items-start space-x-3.5 pr-2">
+<!-- Icon container -->
+<div class="w-[46px] h-[46px] rounded-[14px] bg-[#E1F3FE] flex-shrink-0 flex items-center justify-center text-[#0277BD] mt-0.5">
+<svg class="w-6 h-6 stroke-[1.8]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<!-- Text Details -->
+<div class="flex flex-col">
+<h3 class="text-[16px] font-[700] text-neutral-900 leading-tight">Notifications</h3>
+<p class="text-[13px] text-neutral-600 leading-snug mt-0.5">Show recognition and download status.</p>
+<span class="text-[13px] font-[700] text-neutral-800 mt-1">Not granted</span>
+</div>
+</div>
+<!-- Allow Button -->
+<button class="flex-shrink-0 px-5 py-2 rounded-full bg-[#E5F3FD] text-[#00689C] text-[14px] font-[700] active:scale-95 transition-transform" data-purpose="allow-button" type="button">
+                Allow
+              </button>
+</div>
+</div>
+</div>
+<!-- SECTION 2: Outside AID -->
+<div>
+<h2 class="text-[15px] font-[600] text-neutral-600 mb-2 pl-0.5">
+            Outside AID
+          </h2>
+<!-- Floating bubble Card -->
+<div class="bg-white rounded-[20px] p-4 border border-[#EDF1F5] shadow-[0_1px_3px_rgba(0,0,0,0.02)] flex items-center justify-between" data-purpose="permission-floating-bubble">
+<div class="flex items-start space-x-3.5 pr-2">
+<!-- Icon container -->
+<div class="w-[46px] h-[46px] rounded-[14px] bg-[#E1F3FE] flex-shrink-0 flex items-center justify-center text-[#0277BD] mt-0.5">
+<svg class="w-6 h-6 stroke-[1.8]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<rect height="12" rx="3" stroke-width="1.8" width="12" x="7" y="7"></rect>
+<path d="M5 15H4a2 2 0 01-2-2V6a2 2 0 012-2h7a2 2 0 012 2v1" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<!-- Text Details -->
+<div class="flex flex-col">
+<h3 class="text-[16px] font-[700] text-neutral-900 leading-tight">Floating bubble</h3>
+<p class="text-[13px] text-neutral-600 leading-snug mt-0.5">Keep recognition available outside AID.</p>
+</div>
+</div>
+<!-- Toggle Switch (Off state) -->
+<label class="relative inline-flex items-center cursor-pointer flex-shrink-0 ml-1">
+<input class="sr-only peer" disabled="" type="checkbox"/>
+<div class="w-[52px] h-[30px] bg-[#CFD8DC] rounded-full peer peer-checked:bg-[#005F86] transition-colors duration-200 ease-in-out p-1 flex items-center">
+<div class="w-[22px] h-[22px] bg-white rounded-full shadow-md transform peer-checked:translate-x-[22px] transition-transform duration-200"></div>
+</div>
+</label>
+</div>
+</div>
+<!-- SECTION 3: Downloads -->
+<div>
+<h2 class="text-[15px] font-[600] text-neutral-600 mb-2 pl-0.5">
+            Downloads
+          </h2>
+<!-- Download folder Card -->
+<div class="bg-white rounded-[20px] p-4 border border-[#EDF1F5] shadow-[0_1px_3px_rgba(0,0,0,0.02)] flex items-center justify-between" data-purpose="permission-download-folder">
+<div class="flex items-start space-x-3.5 pr-1">
+<!-- Icon container -->
+<div class="w-[46px] h-[46px] rounded-[14px] bg-[#E1F3FE] flex-shrink-0 flex items-center justify-center text-[#0277BD] mt-0.5">
+<svg class="w-6 h-6 stroke-[1.8]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<!-- Text Details -->
+<div class="flex flex-col">
+<h3 class="text-[16px] font-[700] text-neutral-900 leading-tight">Download folder</h3>
+<p class="text-[13px] text-neutral-600 leading-snug mt-0.5 max-w-[195px]">If skipped, downloads go to AID's private SpotiFLAC folder.</p>
+<span class="text-[13px] font-[700] text-neutral-800 mt-1">Not granted</span>
+</div>
+</div>
+<!-- Select folder Link Action -->
+<button class="flex-shrink-0 text-[#006087] font-[700] text-[15px] hover:underline whitespace-nowrap pl-1" data-purpose="select-folder-action" type="button">
+              Select folder
+            </button>
+</div>
+</div>
+</main>
+<!-- END: PermissionsContent -->
+<!-- BEGIN: BottomCTA -->
+<footer class="pt-6 pb-2" data-purpose="continue-action">
+<button class="w-full py-3.5 px-6 rounded-full bg-[#005B7F] hover:bg-[#004e6d] active:scale-[0.99] text-white font-[700] text-[16px] tracking-wide transition duration-150 shadow-sm text-center" type="button">
+          Continue
+        </button>
+</footer>
+<!-- END: BottomCTA -->
+<!-- BEGIN: AndroidHomeBar -->
+<div class="w-full flex justify-center pt-2 pb-0.5" data-purpose="home-indicator">
+<div class="w-[110px] h-[3.5px] bg-neutral-400 rounded-full"></div>
+</div>
+<!-- END: AndroidHomeBar -->
+</div>
+</div>
+</body></html>

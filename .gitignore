@@ -1,0 +1,79 @@
+# OS-specific files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Android & Gradle Build files
+build/
+.gradle/
+out/
+release/
+.cxx/
+.externalNativeBuild/
+
+# Android Studio / IntelliJ IDEA
+*.iml
+.idea/
+.navigation/
+captures/
+
+# Local configurations (Must not be in Version Control)
+local.properties
+keystore.properties
+gradle/gradle-daemon-jvm.properties
+
+# Built application files
+*.apk
+*.ap_
+*.aab
+
+# Java, Kotlin & Android runtime files
+*.dex
+*.class
+.kotlin/
+
+# Log Files
+*.log
+output.json
+
+# lint
+lint/intermediates/
+lint/generated/
+lint/outputs/
+lint/tmp/
+lint/reports/
+
+# Native blobs
+# core/recognition/src/main/jniLibs/*
+*.so
+
+# Local secrets, sessions and release signing material
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.pem
+keystore.properties
+signing.properties
+credentials.json
+google-services.json
+auth-sessions/
+sessions/
+
+# Local tool output, caches and archived checkpoints
+backups/
+verification-investigation/
+**/target/
+**/.dart_tool/
+**/.android/
+**/.ios/
+**/ephemeral/
+**/plugins_build_output/
+*.sha256
+release-assets/

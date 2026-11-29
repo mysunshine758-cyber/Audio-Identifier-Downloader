@@ -1,0 +1,10 @@
+.android/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+assets/
+LICENSE
+COPYING
+NOTICE

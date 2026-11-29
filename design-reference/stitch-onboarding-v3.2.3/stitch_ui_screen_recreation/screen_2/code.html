@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Music in one tap</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'aid-blue': '#006699',
+            'aid-dark': '#005b82',
+            'accent-blue': '#0084c7',
+            'card-bg': '#eaf4ff',
+            'tile-bg': '#f1f5f9',
+            'tile-icon': '#0284c7',
+            'muted-icon': '#94a3b8'
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-decorations">
+    /* Subtle organic background wave */
+    .bg-wave-radial {
+      background: radial-gradient(circle at 100% 0%, rgba(204, 235, 255, 0.6) 0%, rgba(225, 245, 255, 0.25) 38%, rgba(255, 255, 255, 0) 70%);
+    }
+    
+    /* Device shadow and highlight drop */
+    .mockup-glow {
+      box-shadow: 0 14px 28px -6px rgba(0, 110, 180, 0.18), 0 6px 14px -4px rgba(0, 0, 0, 0.06);
+    }
+
+    .tile-glow {
+      box-shadow: 0 10px 24px -2px rgba(2, 132, 199, 0.22), 0 4px 10px -2px rgba(0, 0, 0, 0.05);
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-900 font-sans antialiased min-h-screen flex justify-center selection:bg-sky-100">
+<!-- BEGIN: MobileContainer -->
+<!-- Container scaled to mobile viewport proportions -->
+<div class="relative w-full max-w-[430px] min-h-screen bg-white flex flex-col justify-between overflow-hidden bg-wave-radial" data-purpose="mobile-screen">
+<!-- Top section wrapper -->
+<div class="flex-1 flex flex-col">
+<!-- BEGIN: AndroidStatusBar -->
+<div class="w-full flex items-center justify-between px-6 pt-3 pb-2 text-sm font-semibold tracking-tight text-slate-900 select-none" data-purpose="status-bar">
+<span class="text-[15px] font-medium tracking-tight">11:11</span>
+<div class="flex items-center gap-1.5 text-slate-900">
+<!-- Wi-Fi Icon -->
+<svg class="w-4 h-4 fill-current" viewbox="0 0 24 24">
+<path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98A16.88 16.88 0 0 0 12 4zm0 2c3.74 0 7.15 1.44 9.74 3.82L12 19.53 2.26 9.82C4.85 7.44 8.26 6 12 6z"></path>
+</svg>
+<!-- Battery Icon with Bolt -->
+<div class="flex items-center">
+<svg class="w-5 h-5 fill-current" viewbox="0 0 24 24">
+<path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4zM11 20v-5.5H9L13 7v5.5h2L11 20z"></path>
+</svg>
+<span class="text-xs font-semibold ml-0.5">96%</span>
+</div>
+</div>
+</div>
+<!-- END: AndroidStatusBar -->
+<!-- BEGIN: ContentHeader -->
+<header class="px-6 pt-5 pb-2">
+<!-- App Logo / Waveform Badge -->
+<div class="w-14 h-14 rounded-2xl bg-[#e6f4fe] flex items-center justify-center gap-1 p-2.5 mb-5 shadow-sm" data-purpose="app-icon">
+<span class="w-[3.5px] h-3.5 bg-[#0284c7] rounded-full"></span>
+<span class="w-[3.5px] h-6 bg-[#0284c7] rounded-full"></span>
+<span class="w-[3.5px] h-9 bg-[#0284c7] rounded-full"></span>
+<span class="w-[3.5px] h-7 bg-[#0284c7] rounded-full"></span>
+<span class="w-[3.5px] h-4 bg-[#0284c7] rounded-full"></span>
+</div>
+<!-- Headline & Subtitle -->
+<h1 class="text-[32px] leading-[1.18] font-bold text-slate-900 tracking-tight mb-2.5">
+          Music in one tap
+        </h1>
+<p class="text-[17px] leading-relaxed text-slate-700 max-w-[320px]">
+          Identify music directly from your Quick Settings panel.
+        </p>
+</header>
+<!-- END: ContentHeader -->
+<!-- BEGIN: MockupIllustration -->
+<section class="relative mt-2 px-6 flex justify-center items-end min-h-[260px] select-none" data-purpose="mockup-section">
+<!-- Big soft circular backdrop disc behind phone -->
+<div class="absolute -bottom-6 w-80 h-72 rounded-full bg-[#edf6ff] -z-10 pointer-events-none"></div>
+<!-- Mobile Frame Mockup (clipped at bottom) -->
+<div class="relative w-[280px] h-[225px] bg-white rounded-t-[36px] border-[5px] border-b-0 border-[#334155] shadow-xl overflow-hidden flex flex-col items-center pt-2">
+<!-- Punch Hole Camera & Speaker bar -->
+<div class="w-3.5 h-3.5 rounded-full bg-slate-900 mb-1 ring-1 ring-slate-800"></div>
+<!-- Inside Screen Status Bar -->
+<div class="w-full flex justify-between items-center px-5 text-[11px] text-slate-700 font-medium">
+<span>9:41</span>
+<div class="flex items-center gap-1 opacity-70">
+<svg class="w-3 h-3 fill-current" viewbox="0 0 24 24"><path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98A16.88 16.88 0 0 0 12 4z"></path></svg>
+<div class="w-2.5 h-3 border border-current rounded-sm flex items-end p-0.5"><div class="w-full h-2 bg-current"></div></div>
+</div>
+</div>
+<!-- Quick Settings Dropdown Mockup Inside Phone -->
+<div class="w-full px-3.5 pt-3 pb-6 flex flex-col gap-2.5">
+<!-- Row 1 of QS Tiles -->
+<div class="grid grid-cols-3 gap-2.5 items-center">
+<!-- Wi-Fi Tile -->
+<div class="h-12 rounded-2xl bg-[#eaf4fe] flex items-center justify-center">
+<svg class="w-5 h-5 text-[#0284c7]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24">
+<path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+<path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+<path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+<line x1="12" x2="12.01" y1="20" y2="20"></line>
+</svg>
+</div>
+<!-- Bluetooth Tile -->
+<div class="h-12 rounded-2xl bg-[#f8fafc] border border-slate-100 flex items-center justify-center">
+<svg class="w-5 h-5 text-[#0284c7]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24">
+<polyline points="6.5 6.5 17.5 17.5 12 23 12 1 17.5 6.5 6.5 17.5"></polyline>
+</svg>
+</div>
+<!-- Empty placeholder slot where AID will pop over -->
+<div class="h-12 rounded-2xl"></div>
+</div>
+<!-- Row 2 of QS Tiles -->
+<div class="grid grid-cols-3 gap-2.5">
+<!-- Flashlight -->
+<div class="h-12 rounded-2xl bg-[#f8fafc] border border-slate-100 flex items-center justify-center">
+<svg class="w-5 h-5 text-slate-400" fill="currentColor" viewbox="0 0 24 24">
+<path d="M6 2h12v3l-4 4v11a2 2 0 0 1-2 2h0a2 2 0 0 1-2-2V9L6 5V2z"></path>
+</svg>
+</div>
+<!-- Auto-rotate -->
+<div class="h-12 rounded-2xl bg-[#f8fafc] border border-slate-100 flex items-center justify-center">
+<svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<polyline points="23 4 23 10 17 10"></polyline>
+<path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+</svg>
+</div>
+<!-- Airplane mode -->
+<div class="h-12 rounded-2xl bg-[#f8fafc] border border-slate-100 flex items-center justify-center">
+<svg class="w-5 h-5 text-slate-400" fill="currentColor" viewbox="0 0 24 24">
+<path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"></path>
+</svg>
+</div>
+</div>
+</div>
+<!-- Bottom subtle fading gradient mask for cutoff preview -->
+<div class="absolute bottom-0 inset-x-0 h-10 bg-gradient-to-t from-white to-transparent pointer-events-none"></div>
+</div>
+<!-- Overlaid Highlighted AID Tile (Popping out with sparkle rays) -->
+<div class="absolute right-[44px] top-[40px] flex items-center justify-center pointer-events-none">
+<!-- Sparkle Rays around the Tile -->
+<span class="absolute -top-3 right-5 w-1.5 h-3.5 bg-[#0084c7] rounded-full rotate-[28deg]"></span>
+<span class="absolute top-1 -right-3 w-1.5 h-3 bg-[#0084c7] rounded-full rotate-[70deg]"></span>
+<span class="absolute -top-1.5 -right-1 w-1.5 h-3.5 bg-[#0084c7] rounded-full rotate-[48deg]"></span>
+<!-- Floating AID Action Card -->
+<div class="relative w-[98px] h-[52px] bg-white rounded-2xl border border-sky-100 flex items-center justify-center gap-2 px-3 tile-glow">
+<!-- Blue Microphone Icon -->
+<svg class="w-5 h-5 text-[#006699]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" viewbox="0 0 24 24">
+<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+<path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+<line x1="12" x2="12" y1="19" y2="22"></line>
+</svg>
+<!-- Label -->
+<span class="text-sm font-semibold text-slate-800 tracking-wide">AID</span>
+</div>
+</div>
+</section>
+<!-- END: MockupIllustration -->
+<!-- BEGIN: FeatureCard -->
+<section class="px-6 mt-6">
+<div class="bg-[#edf6ff] rounded-2xl p-4 flex items-center gap-3.5" data-purpose="quick-easy-card">
+<!-- Lightning Icon in White Disc -->
+<div class="w-11 h-11 shrink-0 rounded-full bg-white flex items-center justify-center shadow-xs">
+<svg class="w-5 h-5 text-[#0284c7] fill-current" viewbox="0 0 24 24">
+<path d="M13 2L3 14h7v8l10-12h-7l0-8z"></path>
+</svg>
+</div>
+<!-- Card Copy -->
+<div>
+<h3 class="text-base font-bold text-slate-900 leading-snug">
+              Quick &amp; easy access
+            </h3>
+<p class="text-[13.5px] leading-snug text-slate-700 mt-0.5">
+              Add an AID tile to your Quick Settings to identify music anytime.
+            </p>
+</div>
+</div>
+</section>
+<!-- END: FeatureCard -->
+</div>
+<!-- BEGIN: BottomNavigationAndActions -->
+<footer class="px-6 pt-5 pb-3 flex flex-col gap-5">
+<!-- Back Link Button -->
+<div>
+<button class="text-[#006699] font-bold text-base hover:opacity-80 transition-opacity" type="button">
+          Back
+        </button>
+</div>
+<!-- Primary Action CTA Button -->
+<button class="w-full bg-[#00618a] hover:bg-[#005174] active:scale-[0.99] transition-all text-white font-medium py-3.5 px-6 rounded-full flex items-center justify-center gap-2.5 shadow-sm" data-purpose="action-cta" type="button">
+<!-- Plus in Rounded Square Icon -->
+<svg class="w-6 h-6 stroke-white stroke-2 fill-none" stroke-linecap="round" stroke-linejoin="round" viewbox="0 0 24 24">
+<rect height="18" rx="5" ry="5" width="18" x="3" y="3"></rect>
+<line x1="12" x2="12" y1="8" y2="16"></line>
+<line x1="8" x2="16" y1="12" y2="12"></line>
+</svg>
+<span class="text-base font-semibold tracking-wide">Add AID shortcut</span>
+</button>
+<!-- Android Home Bar Navigation Indicator -->
+<div class="w-full flex justify-center pt-2 pb-1" data-purpose="home-indicator">
+<div class="w-32 h-1 bg-slate-400 rounded-full"></div>
+</div>
+</footer>
+<!-- END: BottomNavigationAndActions -->
+</div>
+<!-- END: MobileContainer -->
+</body></html>
