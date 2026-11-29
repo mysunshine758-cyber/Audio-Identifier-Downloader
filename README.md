@@ -5,10 +5,10 @@
 <p align="center"><em>Every sound. Every discovery.</em></p>
 
 <p align="center">
-  <a href="https://github.com/mysunshine758-cyber/Audio-Identifier-Downloader/releases"><strong>Download Latest APK</strong></a>
+  <a href="https://github.com/mysunshine758-cyber/Audio-Identifier-Downloader/releases/download/v0.9.0/AID-Android-arm64.apk"><strong>Download Latest APK</strong></a>
 </p>
 
-> **Testing release pending:** no APK is currently published. An experimental, debug-signed build with outstanding security findings is awaiting explicit approval. The permanent APK link will become active only after publication.
+> **Experimental testing release:** this debug-signed build has outstanding security hardening work and is intended for controlled testing on secondary devices. Bugs and compatibility issues may occur.
 
 ## What AID does
 
