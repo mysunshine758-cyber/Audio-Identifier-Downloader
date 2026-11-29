@@ -1,133 +1,46 @@
-# AID — Audio Identifier & Downloader
-
-<p align="center"><img src="assets/branding/aid-logo-horizontal.svg" alt="AID — Audio Identifier & Downloader" width="720"></p>
+<p align="center">
+  <img src="assets/branding/aid-logo-horizontal.svg" alt="AID — Audio Identifier & Downloader" width="620">
+</p>
 
 <p align="center"><em>Every sound. Every discovery.</em></p>
 
-# AID — Audio Identifier & Downloader
+<p align="center">
+  <a href="https://github.com/mysunshine758-cyber/Audio-Identifier-Downloader/releases/latest/download/AID-Android-arm64.apk"><strong>Download Latest APK</strong></a>
+</p>
 
-AID identifies music and provides an integrated workspace for authorized audio downloads. Use it only for audio you are legally permitted to save.
+> **Release pending:** the first verified, production-signed APK has not been published yet. The download link will become active when the release is ready.
 
-## Download Latest APK
-first verified release is  available at [Download AID for Android](https://github.com/mysunshine758-cyber/Audio-Identifier-Downloader/releases/latest/download/AID-Android-arm64.apk).
+## What AID does
 
+AID identifies music and provides a focused workspace for authorized audio downloads. Use it only with audio you are legally permitted to save.
 
 ## Features
 
-* **Recognition** - identify music using the configured recognition providers.
-* **Background recognition** - use notifications, widgets, floating controls and Quick Settings.
-* **Track information** - view lyrics, metadata and links to supported music services.
-* **SpotiFLAC workspace** - manage supported provider extensions and authorized downloads.
+- Music recognition from nearby or device audio.
+- Background recognition through notifications, widgets, floating controls and Quick Settings.
+- Track details, lyrics and supported music-service links.
+- SpotiFLAC workspace for supported, authorized downloads.
+- Android 8.0+ support, with ARM64 as the current release target.
 
-The app runs on Android 8.0 or later. ARM64 support is the current release target.
+## Screenshots
+
+<p>
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/00.png" alt="AID recognition screen" width="180">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/01.png" alt="AID track screen" width="180">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/02.png" alt="AID library screen" width="180">
+</p>
 
 ## Installation
 
-1. Download the verified APK from the Releases page when a release is published.
-2. Allow installation from the source you used to download the APK.
-3. Install the APK and keep the displayed package and signing information consistent with the release notes.
+1. Download the verified APK from the button above after the release is published.
+2. If Android asks, allow installations from the browser or file manager you used.
+3. Open the downloaded APK and follow Android's installation prompts.
+4. Grant only the permissions needed for the features you use.
 
-## Usage
+## Credits and license
 
-Open AID, grant only the permissions needed for the feature you use, and tap recognition to identify nearby or device audio. Download only content you are authorized to save.
+AID preserves the attribution, modification notices and license terms of the Audile recognition foundation and integrated SpotiFLAC components. Required notices and source-distribution materials remain in [LICENSE.md](LICENSE.md), the repository's license files and the in-app library notices.
 
-## Security status
+The original Audile work is copyright © 2023–2026 Aleksey Saenko and is distributed under the GNU General Public License v3. See [LICENSE.md](LICENSE.md) for the complete terms and upstream attribution.
 
-The current debug build has not been approved for production distribution. See the security audit and [SECURITY.md](SECURITY.md) for known WebView, extension, update and signing limitations.
-
-## Developer documentation
-
-See [BUILDING.md](BUILDING.md), [CONTRIBUTING.md](CONTRIBUTING.md), and the project documentation under `docs/aid`.
-
-## Upstream credits
-
-AID preserves attribution and license notices for the Audile recognition foundation and the integrated SpotiFLAC components. See [LICENSE.md](LICENSE.md) and the in-app library notices.
-
-<!-- Upstream feature notes retained below for reference. -->
-
-Audile is an open-source music recognition app that can help you quickly and accurately identify a music track playing near you.
-The app integrates [AudD](https://audd.io/), [ACRCloud](https://www.acrcloud.com/), and [Shazam](https://www.shazam.com/company/) for song identification, and uses [Odesli](https://odesli.co/) to retrieve platform-specific track links.
-
-[<img src="./img/get-it-on-f-droid.png" alt="Get it on F-Droid" height="80">](https://f-droid.org/en/packages/com.mrsep.musicrecognizer/)
-[<img src="./img/get-it-on-github.png" alt="Get it on GitHub" height="80">](https://github.com/AudileTeam/Audile/releases/)
-
-F-Droid releases cannot be upgraded to other releases as they are compiled and signed by [F-Droid](https://f-droid.org/docs/).
-
-The app runs on Android 8.0 or later.
-
-## Features
-
-* **Recognition** - Audile allows you to recognize a track in one tap. The app can record from the microphone or from device audio, including music playing through headphones. If you are offline, the recording can be saved and recognition continues once you are back online.
-* **Auto recognition** - The app can run recognition in the background at intervals and notify you of each match as it is found. This feature uses only the microphone.
-* **Background usage** - Use the app seamlessly from the notification drawer, a home screen widget, a floating button, or a quick settings tile. Start recognition and get the result without launching the app.
-* **Track information** - After a successful recognition, the app searches for lyrics and for links to the track on music services. Recognized tracks are kept in the library, where you can search them or mark them as favorites.
-* **Backup and preferences** - App data can be backed up and restored, and tracks can be exported to a CSV file. The app also offers various options to customize its behavior and appearance.
-
-## Screenshots
-[<img src="./fastlane/metadata/android/en-US/images/phoneScreenshots/00.png" width=200>](./fastlane/metadata/android/en-US/images/phoneScreenshots/00.png "Recognition screen")
-[<img src="./fastlane/metadata/android/en-US/images/phoneScreenshots/01.png" width=200>](./fastlane/metadata/android/en-US/images/phoneScreenshots/01.png "Track screen")
-[<img src="./fastlane/metadata/android/en-US/images/phoneScreenshots/02.png" width=200>](./fastlane/metadata/android/en-US/images/phoneScreenshots/02.png "Library screen")
-[<img src="./fastlane/metadata/android/en-US/images/phoneScreenshots/03.png" width=200>](./fastlane/metadata/android/en-US/images/phoneScreenshots/03.png "Notification service")
-[<img src="./fastlane/metadata/android/en-US/images/phoneScreenshots/04.png" width=200>](./fastlane/metadata/android/en-US/images/phoneScreenshots/04.png "Lyrics screen")
-[<img src="./fastlane/metadata/android/en-US/images/phoneScreenshots/05.png" width=200>](./fastlane/metadata/android/en-US/images/phoneScreenshots/05.png "Library search")
-[<img src="./fastlane/metadata/android/en-US/images/phoneScreenshots/06.png" width=200>](./fastlane/metadata/android/en-US/images/phoneScreenshots/06.png "Queue screen")
-[<img src="./fastlane/metadata/android/en-US/images/phoneScreenshots/07.png" width=200>](./fastlane/metadata/android/en-US/images/phoneScreenshots/07.png "Preferences screen")
-
-## API Key
-
-<details><summary>AudD</summary><p>
-
-AudD is a paid service that requires an API token. If you don't have one, you can [sign up](https://dashboard.audd.io/) for a 14-day trial token.
-
-You can also use the app without a token, but this will significantly restrict the number of daily recognitions that can be performed. Please keep in mind that this behavior is not guaranteed by the service and can be restricted at any time.
-
-</p></details>
-
-<details><summary>ACRCloud</summary><p>
-
-ACRCloud is a paid service that offers a free trial period and ongoing limited free usage for development. To use this service, you must create an account and register a project. If you encounter any difficulties, please refer to this [guide](https://docs.acrcloud.com/tutorials/recognize-music/).
-
-Please pay attention to these steps:
-* Select the geographical region closest to you to minimize internet latency.
-* Set the audio source as `Recorded audio`.
-* Set the audio engine of your choice. `Audio fingerprinting` is the most accurate for general use.
-* Check all the boxes for 3rd party ID integration.
-
-</p></details>
-
-## Contributing
-
-Contributions are welcome and encouraged. Please read [Contributing Guidelines](https://github.com/AudileTeam/Audile/blob/master/CONTRIBUTING.md) to get started.
-
-## Translation
-
-[<img src="https://hosted.weblate.org/widget/audile/multi-auto.svg" alt="Translation progress">](https://hosted.weblate.org/engage/audile/)
-
-If you would like to help translate the app into your language, you can do so through [Weblate](https://hosted.weblate.org/engage/audile/).
-
-Feel free to submit new translations, correct errors, or suggest better phrasing for existing strings.
-
-## Donation
-This app is completely free. It comes without any ads or other forms of commercial monetization. To support ongoing development or simply say thanks, consider making a [donation](https://github.com/AudileTeam/Audile/blob/master/FUNDING.md).
-
-## Building from sources
-Please refer to the [detailed build instructions](https://github.com/AudileTeam/Audile/blob/master/BUILDING.md).
-
-## License
-
-```
-Copyright (C) 2023-2026 Aleksey Saenko
-
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
-
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with this program.  If not, see <https://www.gnu.org/licenses/>.
-```
+For build instructions, contribution guidance, security information and project history, see the [developer documentation](BUILDING.md), [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and [`docs/aid`](docs/aid/).
