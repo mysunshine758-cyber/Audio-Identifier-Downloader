@@ -5,10 +5,10 @@
 <p align="center"><em>Every sound. Every discovery.</em></p>
 
 <p align="center">
-  <a href="https://github.com/mysunshine758-cyber/Audio-Identifier-Downloader/releases/download/v0.9.0/AID-Android-arm64.apk"><strong>Download Latest APK</strong></a>
+  <a href="https://github.com/mysunshine758-cyber/Audio-Identifier-Downloader/releases/latest/download/AID-Android-arm64.apk"><strong>Download Latest APK</strong></a>
 </p>
 
-> **Experimental testing release:** this debug-signed build has outstanding security hardening work and is intended for controlled testing on secondary devices. Bugs and compatibility issues may occur.
+> **Current release: v0.9.1 experimental preview.** This debug-signed build has outstanding security hardening work and is intended for controlled testing on secondary devices. Bugs and compatibility issues may occur.
 
 ## What AID does
 
@@ -33,7 +33,7 @@ AID identifies music and provides a focused workspace for authorized audio downl
 
 ## Installation
 
-1. Download the verified APK from the button above after the release is published.
+1. Download the verified APK from the button above.
 2. If Android asks, allow installations from the browser or file manager you used.
 3. Open the downloaded APK and follow Android's installation prompts.
 4. Grant only the permissions needed for the features you use.

@@ -39,6 +39,7 @@ extension _QueueTabDownloadDialogs on _QueueTabState {
     final isCancelled = item.status == DownloadStatus.skipped;
     final errorMessage = _downloadErrorForDisplay(item);
     final isFolderAccessLost = _requiresFolderReselection(item);
+    final isPremiumQuality = _isPremiumQuality(item.qualityOverride);
     final title = isCancelled
         ? context.l10n.queueCancelledTitle
         : isRateLimit
@@ -97,12 +98,22 @@ extension _QueueTabDownloadDialogs on _QueueTabState {
               onPressed: () => Navigator.of(ctx).pop('retry'),
               child: Text(context.l10n.dialogRetry),
             ),
+          if (!isFolderAccessLost && isPremiumQuality)
+            AppDialogAction(
+              filled: true,
+              onPressed: () => Navigator.of(ctx).pop('retry_lossless'),
+              child: const Text('Retry with FLAC Lossless'),
+            ),
         ],
       ),
     );
     if (!mounted) return;
     if (action == 'retry') {
       ref.read(downloadQueueProvider.notifier).retryItem(item.id);
+    } else if (action == 'retry_lossless') {
+      ref
+          .read(downloadQueueProvider.notifier)
+          .retryItemWithQuality(item.id, 'LOSSLESS');
     } else if (action == 'remove') {
       ref.read(downloadQueueProvider.notifier).removeItem(item.id);
     } else if (action == 'reselect') {
@@ -110,6 +121,17 @@ extension _QueueTabDownloadDialogs on _QueueTabState {
       if (reselected && mounted) {
         ref.read(downloadQueueProvider.notifier).retryItem(item.id);
       }
+    }
+  }
+
+  bool _isPremiumQuality(String? quality) {
+    switch (quality?.toUpperCase()) {
+      case 'HI_RES_LOSSLESS':
+      case 'ATMOS':
+      case 'DOLBY_ATMOS':
+        return true;
+      default:
+        return false;
     }
   }
 

@@ -1255,6 +1255,24 @@ class DownloadQueueNotifier extends Notifier<DownloadQueueState> {
     }
   }
 
+  /// Retries an existing failed item with an explicit user-selected quality.
+  /// The queue item is reused, so this cannot create a duplicate download.
+  Future<void> retryItemWithQuality(String id, String quality) async {
+    final item = state.items.where((i) => i.id == id).firstOrNull;
+    if (item == null ||
+        (item.status != DownloadStatus.failed &&
+            item.status != DownloadStatus.skipped)) {
+      return;
+    }
+    state = state.copyWith(
+      items: state.items
+          .map((i) => i.id == id ? i.copyWith(qualityOverride: quality) : i)
+          .toList(),
+    );
+    _saveQueueToStorage();
+    await retryItem(id);
+  }
+
   Future<void> retryAllFailed({bool networkOnly = false}) async {
     final failedIds = state.items
         .where(

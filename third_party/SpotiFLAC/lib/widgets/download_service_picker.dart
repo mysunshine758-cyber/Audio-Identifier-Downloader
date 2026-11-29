@@ -165,6 +165,7 @@ class _DownloadServicePickerState extends ConsumerState<DownloadServicePicker> {
           title: _localizedQualityLabel(context, quality),
           subtitle: _localizedQualityDescription(context, quality),
           icon: _getQualityIcon(quality.id),
+          badge: _qualityBadge(quality.id),
           onTap: () {
             if (widget.popOnSelect) {
               Navigator.pop(context);
@@ -280,6 +281,16 @@ class _DownloadServicePickerState extends ConsumerState<DownloadServicePicker> {
                 )
               else
                 ...qualityRows,
+              if (qualityRows.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(24, 8, 24, 0),
+                  child: Text(
+                    'Premium audio formats may not be available for every song, and downloads may fail. FLAC Lossless is recommended for more reliable downloads.',
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ),
             ],
 
             const SizedBox(height: 16),
@@ -338,18 +349,34 @@ class _DownloadServicePickerState extends ConsumerState<DownloadServicePicker> {
         return quality.description ?? '';
     }
   }
+
+  String? _qualityBadge(String qualityId) {
+    switch (qualityId.toUpperCase()) {
+      case 'HI_RES':
+      case 'HI_RES_LOSSLESS':
+      case 'ATMOS':
+      case 'DOLBY_ATMOS':
+        return 'Limited availability';
+      case 'LOSSLESS':
+        return 'Recommended';
+      default:
+        return null;
+    }
+  }
 }
 
 class _QualityOption extends StatelessWidget {
   final String title;
   final String subtitle;
   final IconData icon;
+  final String? badge;
   final VoidCallback onTap;
 
   const _QualityOption({
     required this.title,
     required this.subtitle,
     required this.icon,
+    this.badge,
     required this.onTap,
   });
 
@@ -375,11 +402,23 @@ class _QualityOption extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    title,
-                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      fontWeight: FontWeight.w600,
-                    ),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Expanded(
+                        child: Text(
+                          title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: Theme.of(context).textTheme.bodyLarge
+                              ?.copyWith(fontWeight: FontWeight.w600),
+                        ),
+                      ),
+                      if (badge != null) ...[
+                        const SizedBox(width: 8),
+                        _QualityBadge(label: badge!),
+                      ],
+                    ],
                   ),
                   if (subtitle.isNotEmpty) ...[
                     const SizedBox(height: 4),
@@ -413,7 +452,22 @@ class _QualityOption extends StatelessWidget {
         ),
         child: Icon(icon, color: colorScheme.onPrimaryContainer, size: 20),
       ),
-      title: Text(title, style: const TextStyle(fontWeight: FontWeight.w500)),
+      title: Row(
+        children: [
+          Expanded(
+            child: Text(
+              title,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(fontWeight: FontWeight.w500),
+            ),
+          ),
+          if (badge != null) ...[
+            const SizedBox(width: 8),
+            _QualityBadge(label: badge!),
+          ],
+        ],
+      ),
       subtitle: subtitle.isNotEmpty
           ? Text(
               subtitle,
@@ -421,6 +475,35 @@ class _QualityOption extends StatelessWidget {
             )
           : null,
       onTap: onTap,
+    );
+  }
+}
+
+class _QualityBadge extends StatelessWidget {
+  final String label;
+
+  const _QualityBadge({required this.label});
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final recommended = label == 'Recommended';
+    final color = recommended ? Colors.green : Colors.amber.shade800;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.13),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Text(
+        label,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+          color: recommended ? colorScheme.tertiary : color,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
     );
   }
 }
