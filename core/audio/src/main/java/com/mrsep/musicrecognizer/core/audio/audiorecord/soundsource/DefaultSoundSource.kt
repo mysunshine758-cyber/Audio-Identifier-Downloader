@@ -71,7 +71,6 @@ internal class DefaultSoundSource(
             check(audioRecord.recordingState == AudioRecord.RECORDSTATE_RECORDING) {
                 "AudioRecord cant start recording, is audio input captured by another app?"
             }
-            Log.d(TAG, "AudioRecord started")
             val startAnchor = Clock.System.now()
             val frameCount = params.chunkFrameCount
             var nextFrameIndex = 0L
@@ -120,7 +119,6 @@ internal class DefaultSoundSource(
             }
         } finally {
             audioRecordRef?.release()
-            Log.d(TAG, "AudioRecord released")
         }
     }
         .catch { cause ->

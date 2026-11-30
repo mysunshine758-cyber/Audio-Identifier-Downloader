@@ -24,9 +24,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import android.util.Log
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.rememberMultiplePermissionsState
 import com.mrsep.musicrecognizer.core.domain.preferences.AudioCaptureMode
+import com.mrsep.musicrecognizer.core.audio.capture.AutomaticAudioCaptureResolver
 import com.mrsep.musicrecognizer.core.domain.preferences.UserPreferences
 import com.mrsep.musicrecognizer.core.domain.recognition.model.RecognitionResult
 import com.mrsep.musicrecognizer.core.domain.recognition.model.RecognitionStatus
@@ -87,7 +89,9 @@ internal fun RecognitionScreen(
         ActivityResultContracts.StartActivityForResult()
     ) { result ->
         if (result.resultCode != Activity.RESULT_OK || result.data == null) {
-            if (pendingRecognitionRequest != null) onResetPendingRecognitionRequest()
+            if (pendingRecognitionRequest != null) {
+                viewModel.launchRecognition(AudioCaptureMode.Microphone.toServiceMode(null))
+            }
             return@rememberLauncherForActivityResult
         }
         result.data?.let { mediaProjectionData ->
@@ -107,7 +111,11 @@ internal fun RecognitionScreen(
         }
     ) { results ->
         if (results.all { (_, isGranted) -> isGranted }) {
-            when (val requestedMode = requestedAudioCaptureMode.value) {
+            val resolvedMode = if (requestedAudioCaptureMode.value == AudioCaptureMode.Auto) {
+                AutomaticAudioCaptureResolver.resolve(context)
+            } else requestedAudioCaptureMode.value
+            requestedAudioCaptureMode.value = resolvedMode
+            when (val requestedMode = resolvedMode) {
                 AudioCaptureMode.Microphone -> {
                     viewModel.launchRecognition(requestedMode.toServiceMode(null))
                 }
@@ -204,14 +212,18 @@ internal fun RecognitionScreen(
     fun checkPermissionsAndLaunchRecognition(captureMode: AudioCaptureMode) {
         requestedAudioCaptureMode.value = captureMode
         if (requiredPermissionsState.allPermissionsGranted) {
-            when (captureMode) {
+            val resolvedMode = if (captureMode == AudioCaptureMode.Auto) {
+                AutomaticAudioCaptureResolver.resolve(context)
+            } else captureMode
+            requestedAudioCaptureMode.value = resolvedMode
+            when (resolvedMode) {
                 AudioCaptureMode.Microphone -> {
                     viewModel.launchRecognition(AudioCaptureServiceMode.Microphone)
                 }
                 AudioCaptureMode.Device,
                 AudioCaptureMode.Auto -> {
                     if (preferences?.useAltDeviceSoundSource == true) {
-                        viewModel.launchRecognition(captureMode.toServiceMode(null))
+                        viewModel.launchRecognition(resolvedMode.toServiceMode(null))
                     } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                         val intent = mediaProjectionManager.createScreenCaptureIntentForDisplay()
                         mediaProjectionLauncher.launch(intent)

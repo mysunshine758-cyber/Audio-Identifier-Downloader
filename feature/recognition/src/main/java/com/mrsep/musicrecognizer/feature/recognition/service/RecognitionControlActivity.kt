@@ -27,6 +27,7 @@ import androidx.core.net.toUri
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.lifecycleScope
 import com.mrsep.musicrecognizer.core.common.util.checkPermissionsGranted
+import com.mrsep.musicrecognizer.core.audio.capture.AutomaticAudioCaptureResolver
 import com.mrsep.musicrecognizer.core.domain.preferences.AudioCaptureMode
 import com.mrsep.musicrecognizer.core.domain.preferences.PreferencesRepository
 import com.mrsep.musicrecognizer.core.ui.isDarkUiMode
@@ -93,13 +94,13 @@ class RecognitionControlActivity : ComponentActivity() {
         ActivityResultContracts.StartActivityForResult()
     ) { result ->
         if (result.resultCode != RESULT_OK) {
-            finish()
+            startRecognitionWithMode(AudioCaptureMode.Microphone.toServiceMode(null))
             return@registerForActivityResult
         }
         result.data?.let { mediaProjectionData ->
             val mode = requestedAudioCaptureMode.toServiceMode(mediaProjectionData)
             startRecognitionWithMode(mode)
-        } ?: finish()
+        } ?: startRecognitionWithMode(AudioCaptureMode.Microphone.toServiceMode(null))
     }
 
     private val requestOverlayPermissionLauncher = registerForActivityResult(
@@ -238,7 +239,7 @@ class RecognitionControlActivity : ComponentActivity() {
                 val intentMode = intent.getStringExtra(EXTRA_AUDIO_CAPTURE_MODE)?.let { modeName ->
                     runCatching { AudioCaptureMode.valueOf(modeName) }.getOrNull()
                 }
-                intentMode ?: preferences.defaultAudioCaptureMode
+                intentMode ?: AudioCaptureMode.Auto
             }
             ACTION_RETRY_RECOGNITION -> {
                 preferences.lastUsedAudioCaptureMode
@@ -246,7 +247,7 @@ class RecognitionControlActivity : ComponentActivity() {
             TileService.ACTION_QS_TILE_PREFERENCES -> {
                 val tileClassName = getClickedTileClassName(intent)
                 check(tileClassName == OneTimeRecognitionTileService::class.java.name)
-                preferences.mainButtonLongPressAudioCaptureMode
+                AudioCaptureMode.Auto
             }
             else -> {
                 preferences.defaultAudioCaptureMode
@@ -324,18 +325,24 @@ class RecognitionControlActivity : ComponentActivity() {
     }
 
     private fun onLaunchRecognition() {
-        when (requestedAudioCaptureMode) {
+        val mode = if (requestedAudioCaptureMode == AudioCaptureMode.Auto) {
+            AutomaticAudioCaptureResolver.resolve(this)
+        } else requestedAudioCaptureMode
+        requestedAudioCaptureMode = mode
+        when (mode) {
             AudioCaptureMode.Microphone -> {
-                startRecognitionWithMode(requestedAudioCaptureMode.toServiceMode(null))
+                startRecognitionWithMode(mode.toServiceMode(null))
             }
-            AudioCaptureMode.Device,
-            AudioCaptureMode.Auto -> if (useAltDeviceSoundSource) {
-                startRecognitionWithMode(requestedAudioCaptureMode.toServiceMode(null))
+            AudioCaptureMode.Device -> if (useAltDeviceSoundSource) {
+                startRecognitionWithMode(mode.toServiceMode(null))
             } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 requestScreenCaptureConsent()
             } else {
                 Log.w(TAG, "AudioPlaybackCapture API is available on Android 10+")
                 finish()
+            }
+            AudioCaptureMode.Auto -> {
+                startRecognitionWithMode(AudioCaptureMode.Microphone.toServiceMode(null))
             }
         }
     }

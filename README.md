@@ -8,7 +8,7 @@
   <a href="https://github.com/mysunshine758-cyber/Audio-Identifier-Downloader/releases/latest/download/AID-Android-arm64.apk"><strong>Download Latest APK</strong></a>
 </p>
 
-> **Current release: v0.9.1 experimental preview.** This debug-signed build has outstanding security hardening work and is intended for controlled testing on secondary devices. Bugs and compatibility issues may occur.
+> **Prepared release: v0.9.2 Experimental Preview.** Publication is pending approval. This debug-signed build has outstanding security hardening work and is intended for controlled testing on secondary devices. Bugs and compatibility issues may occur.
 
 ## What AID does
 
@@ -16,7 +16,8 @@ AID identifies music and provides a focused workspace for authorized audio downl
 
 ## Features
 
-- Music recognition from nearby or device audio.
+- Music recognition from nearby audio, Bluetooth earbuds and wired headphones.
+- Internal audio recognition uses Android's mandatory MediaProjection consent and captures audio only; it does not capture the screen.
 - Background recognition through notifications, widgets, floating controls and Quick Settings.
 - Track details, lyrics and supported music-service links.
 - SpotiFLAC workspace for supported, authorized downloads.
@@ -37,6 +38,8 @@ AID identifies music and provides a focused workspace for authorized audio downl
 2. If Android asks, allow installations from the browser or file manager you used.
 3. Open the downloaded APK and follow Android's installation prompts.
 4. Grant only the permissions needed for the features you use.
+
+For internal audio recognition, Android displays a required capture-consent dialog before each session. USB DAC compatibility has not been verified.
 
 ## Credits and license
 
